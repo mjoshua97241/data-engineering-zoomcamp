@@ -1,25 +1,29 @@
-# First-time build can take upto 10 mins.
-
+# First-time build can take up to 10 mins.
 FROM apache/airflow:3.1.6
 
 ENV AIRFLOW_HOME=/opt/airflow
 
+# Install system packages as root
 USER root
-RUN apt-get update -qq && apt-get install vim -qqq
-# git gcc g++ -qqq
+RUN apt-get update -qq && apt-get install -y vim curl tar
 
+# Copy requirements first
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
 
-# Ref: https://airflow.apache.org/docs/docker-stack/recipes.html
+# Switch to airflow user for pip installs
+USER airflow
+# Use Airflow constraints to avoid dependency issues
+RUN pip install --no-cache-dir \
+    --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.6/constraints-3.11.txt" \
+    -r requirements.txt
 
-SHELL ["/bin/bash", "-o", "pipefail", "-e", "-u", "-x", "-c"]
 
+# Setup gcloud SDK
 ARG CLOUD_SDK_VERSION=554.0.0
 ENV GCLOUD_HOME=/home/google-cloud-sdk
-
 ENV PATH="${GCLOUD_HOME}/bin/:${PATH}"
 
+USER root
 RUN DOWNLOAD_URL="https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-${CLOUD_SDK_VERSION}-linux-x86_64.tar.gz" \
     && TMP_DIR="$(mktemp -d)" \
     && curl -fL "${DOWNLOAD_URL}" --output "${TMP_DIR}/google-cloud-sdk.tar.gz" \
@@ -33,9 +37,12 @@ RUN DOWNLOAD_URL="https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/goo
     && rm -rf "${TMP_DIR}" \
     && gcloud --version
 
+# Set working directory
 WORKDIR $AIRFLOW_HOME
 
+# Copy scripts and make executable
 COPY scripts scripts
 RUN chmod +x scripts
 
-USER $AIRFLOW_UID
+# Switch back to airflow user for runtime
+USER airflow
