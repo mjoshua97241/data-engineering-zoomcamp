@@ -2,7 +2,7 @@ import os
 import logging
 
 from airflow import DAG
-from airflow.utils.dates import days_ago
+from datetime import datetime
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
@@ -11,8 +11,8 @@ from airflow.providers.google.cloud.operators.bigquery import BigQueryCreateExte
 import pyarrow.csv as pv
 import pyarrow.parquet as pq
 
-PROJECT_ID = os.environ("GCP_PROJECT_ID")
-BUCKET = os.environ("GCP_GCS_BUCKET")
+PROJECT_ID = os.environ.get("GCP_PROJECT_ID")
+BUCKET = os.environ.get("GCP_GCS_BUCKET")
 
 dataset_file = "yellow_tripdata_2020-01.csv.gz"
 dataset_url = f"https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/{dataset_file}"
@@ -62,7 +62,7 @@ def upload_to_gcs(bucket, object_name, local_file):
     
 default_args = {
     "owner": "airflow",
-    "start_date": days_ago(1),
+    "start_date": datetime(2020, 12, 31),
     "depends_on_past": False,
     "retries": 1,
 }
@@ -103,7 +103,7 @@ with DAG(
     
     bigquery_external_table_task = BigQueryCreateExternalTableOperator(
         task_id="bigquery_external_table_task",
-        table_soruce={
+        table_resource={
             "tableReference": {
                 "projectId": PROJECT_ID,
                 "datasetId": BIGQUERY_DATASET,
