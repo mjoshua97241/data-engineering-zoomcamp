@@ -18,7 +18,7 @@ dataset_file = "yellow_tripdata_2020-01.csv.gz"
 dataset_url = f"https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/{dataset_file}"
 parquet_file = dataset_file.replace('.csv.gz', '.parquet')
 path_to_local_home = os.environ.get("AIRFLOW_HOME", "/opt/airflow/")
-BIGQUERY_DATASET = os.environ.get("BIGQUERY_DATASET", 'trips_data_all')
+BIGQUERY_DATASET = os.environ.get("BIGQUERY_DATASET", 'kestra-sandbox-485503')
 
 def format_to_parquet(src_file: str) -> str:
     """
