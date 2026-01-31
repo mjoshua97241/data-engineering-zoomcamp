@@ -5,6 +5,7 @@ from airflow import DAG
 from datetime import datetime
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
+from airflow.providers.google.cloud.operators.bigquery import BigQueryCreateEmptyDatasetOperator
 
 from google.cloud import storage
 from airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator
@@ -18,7 +19,7 @@ dataset_file = "yellow_tripdata_2020-01.csv.gz"
 dataset_url = f"https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/{dataset_file}"
 parquet_file = dataset_file.replace('.csv.gz', '.parquet')
 path_to_local_home = os.environ.get("AIRFLOW_HOME", "/opt/airflow/")
-BIGQUERY_DATASET = os.environ.get("BIGQUERY_DATASET", 'kestra-sandbox-485503')
+BIGQUERY_DATASET = os.environ.get("BIGQUERY_DATASET", 'trips_data_all')
 
 def format_to_parquet(src_file: str) -> str:
     """
@@ -101,6 +102,13 @@ with DAG(
         },
     )
     
+    create_dataset_task = BigQueryCreateEmptyDatasetOperator(
+        task_id="create_dataset_task",
+        dataset_id=BIGQUERY_DATASET,
+        project_id=PROJECT_ID,
+        location="US",
+    )
+    
     bigquery_external_table_task = BigQueryInsertJobOperator(
         task_id="bigquery_external_table_task",
         configuration={
@@ -117,4 +125,4 @@ with DAG(
         },
     )
     
-    download_dataset_task >> format_to_parquet_task >> local_to_gcs_task >> bigquery_external_table_task
+    download_dataset_task >> format_to_parquet_task >> local_to_gcs_task >> create_dataset_task >> bigquery_external_table_task
