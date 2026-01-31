@@ -54,3 +54,10 @@ def upload_to_gcs(bucket, object_name, local_file):
     
     blob = bucket.blob(object_name)
     blob.upload_from_filename(local_file)
+    
+default_args = {
+    "owner": "airflow",
+    "start_date": days_ago(1),
+    "depends_on_past": False,
+    "retries": 1,
+}
