@@ -61,6 +61,10 @@ def upload_to_gcs(bucket, object_name, local_file):
     blob = bucket.blob(object_name)
     blob.upload_from_filename(local_file)
     
+def upload_to_gcs_with_basename(bucket, local_file, **kwargs):
+    object_name = f"raw/{os.path.basename(local_file)}"
+    upload_to_gcs(bucket, object_name, local_file)
+    
 default_args = {
     "owner": "airflow",
     "start_date": datetime(2020, 12, 31),
@@ -89,16 +93,16 @@ with DAG(
         op_kwargs={
             "src_file": f"{path_to_local_home}/{dataset_file}",
         },
+        do_xcom_push=True
     )
     
     # TODO: Homework - research and try XCOM to communicate output values between 2 tasks/operators
     local_to_gcs_task = PythonOperator(
         task_id="local_to_gcs_task",
-        python_callable=upload_to_gcs,
+        python_callable=upload_to_gcs_with_basename,
         op_kwargs={
             "bucket": BUCKET,
-            "object_name": f"raw/{parquet_file}",
-            "local_file": f"{path_to_local_home}/{parquet_file}",
+            "local_file": "{{ ti.xcom_pull(task_id='format_to_parquet_task') }}",
         },
     )
     
@@ -106,7 +110,7 @@ with DAG(
         task_id="create_dataset_task",
         dataset_id=BIGQUERY_DATASET,
         project_id=PROJECT_ID,
-        location="US",
+        exists_ok=True,  # avoids error if dataset already exists
     )
     
     bigquery_external_table_task = BigQueryInsertJobOperator(

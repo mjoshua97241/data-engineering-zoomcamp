@@ -78,7 +78,7 @@ x-airflow-common:
     GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/secrets/google_credentials.json
     AIRFLOW_CONN_GOOGLE_CLOUD_DEFAULT: 'google-cloud-platform://?extra__google_cloud_platform__key_path=/opt/airflow/secrets/google_credentials.json'
 
-    GCP_PROJECT_ID: 'kestra-sandbox'
+    GCP_PROJECT_ID: 'kestra-sandbox-485503'
     GCP_GCS_BUCKET: 'airflow-orchestration-4855031'
   volumes:
     - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
