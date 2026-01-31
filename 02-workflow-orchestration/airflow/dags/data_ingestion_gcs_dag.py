@@ -103,16 +103,17 @@ with DAG(
     
     bigquery_external_table_task = BigQueryInsertJobOperator(
         task_id="bigquery_external_table_task",
-        table_resource={
-            "tableReference": {
-                "projectId": PROJECT_ID,
-                "datasetId": BIGQUERY_DATASET,
-                "tableId": "external_table",
-            },
-            "externalDataConfiguration": {
-                "sourceFormat": "PARQUET",
-                "sourceUris": [f"gs://{BUCKET}/raw/{parquet_file}"]
-            },
+        configuration={
+            "query": {
+                "query": f"""
+                CREATE OR REPLACE EXTERNAL TABLE `{PROJECT_ID}.{BIGQUERY_DATASET}.external_table`
+                OPTIONS (
+                    format = 'PARQUET',
+                    uris = ['gs://{BUCKET}/raw/{parquet_file}']
+                )
+                """,
+                "useLegacySql": False
+            }
         },
     )
     
