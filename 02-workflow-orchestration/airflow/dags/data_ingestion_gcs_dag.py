@@ -7,7 +7,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
 from google.cloud import storage
-from airflow.providers.google.cloud.operators.bigquery import BigQueryCreateExternalTableOperator
+from airflow.providers.google.cloud.operators.bigquery import BigQueryInsertJobOperator
 import pyarrow.csv as pv
 import pyarrow.parquet as pq
 
@@ -101,7 +101,7 @@ with DAG(
         },
     )
     
-    bigquery_external_table_task = BigQueryCreateExternalTableOperator(
+    bigquery_external_table_task = BigQueryInsertJobOperator(
         task_id="bigquery_external_table_task",
         table_resource={
             "tableReference": {
