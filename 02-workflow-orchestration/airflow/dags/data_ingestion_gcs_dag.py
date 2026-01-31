@@ -102,7 +102,7 @@ with DAG(
         python_callable=upload_to_gcs_with_basename,
         op_kwargs={
             "bucket": BUCKET,
-            "local_file": "{{ ti.xcom_pull(task_id='format_to_parquet_task') }}",
+            "local_file": "{{ ti.xcom_pull('format_to_parquet_task') }}"
         },
     )
     
