@@ -212,6 +212,20 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-*.json
+# *.json
 
 03-data-warehouse/serving_dir
+
+# Airflow runtime
+airflow/logs/
+airflow/dag_processor/
+airflow/config/airflow.cfg
+
+# Secrets
+secrets/
+airflow/secrets/
+**/*gcp*.json
+**/*credentials*.json
+
+# Python cache (extra safety)
+**/__pycache__/
