@@ -31,7 +31,7 @@ FROM
 ```
 
 
-![Screenshot](./screenshots/no_1.png)
+[Screenshot](./screenshots/no_1.png)
 
 ### Answer: `20,332,093`
 
@@ -51,7 +51,7 @@ FROM
 ```
 `155.12 MB`
 
-![Screenshot](./screenshots/no_2a.png)
+[Screenshot](./screenshots/no_2a.png)
 
 External Table Query
 ```sql
@@ -62,6 +62,38 @@ FROM
 ```
 `0 MB`
 
-![Screenshot](./screenshots/no_2b.png)
+[Screenshot](./screenshots/no_2b.png)
 
 ### Answer: `0 MB for the External Table and 155.12 MB for the Materialized Table`
+
+## Question 3. Understanding columnar storage
+Write a query to retrieve the PULocationID from the table (not the external table) in BigQuery. Now write a query to retrieve the PULocationID and DOLocationID on the same table.
+
+Why are the estimated number of Bytes different?
+
+Solution:
+
+PULocationID
+```sql
+SELECT
+  PULocationID
+FROM
+  `kestra-sandbox-485503.homework3.yellow_tripdata`;
+```
+`155.12 MB`
+
+[Screenshot](./screenshots/no_3a.png)
+
+PULocationID and DOLocationID
+```sql
+SELECT
+  PULocationID,
+  DOLocationID
+FROM
+  `kestra-sandbox-485503.homework3.yellow_tripdata`;
+```
+`310.24 MB`
+
+[Screenshot](./screenshots/no_3b.png)
+
+### Answer: `BigQuery is a columnar database, and it only scans the specific columns requested in the query. Querying two columns (PULocationID, DOLocationID) requires reading more data than querying one column (PULocationID), leading to a higher estimated number of bytes processed.`
