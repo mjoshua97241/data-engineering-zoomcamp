@@ -168,3 +168,8 @@ WHERE
 [Screenshot](./screenshots/no_6b.png)
 
 ### Answer: `310.24 MB for non-partitioned table and 26.84 MB for the partitioned table`
+
+## Question 7. External table storage
+Where is the data stored in the External Table you created?
+
+### Answer: `GCP Bucket`
