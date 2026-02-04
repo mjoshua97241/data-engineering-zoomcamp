@@ -22,7 +22,7 @@ OPTIONS (
 ## Question 1. Counting records
 What is count of records for the 2024 Yellow Taxi Data?
 
-Solution:
+**Solution:**
 ```sql
 SELECT 
   COUNT(*)
@@ -41,7 +41,7 @@ Write a query to count the distinct number of PULocationIDs for the entire datas
 
 What is the estimated amount of data that will be read when this query is executed on the External Table and the Table?
 
-Solution:
+**Solution:**
 Table Query
 ```sql
 SELECT
@@ -71,7 +71,7 @@ Write a query to retrieve the PULocationID from the table (not the external tabl
 
 Why are the estimated number of Bytes different?
 
-Solution:
+**Solution:**
 
 PULocationID
 ```sql
@@ -101,7 +101,7 @@ FROM
 ## Question 4. Counting zero fare trips
 How many records have a fare_amount of 0?
 
-Solution:
+**Solution:**
 ```sql
 SELECT
   COUNT(*)
@@ -118,7 +118,7 @@ WHERE
 ## Question 5. Partitioning and clustering
 What is the best strategy to make an optimized table in Big Query if your query will always filter based on tpep_dropoff_datetime and order the results by VendorID (Create a new table with this strategy)
 
-Solution:
+**Solution:**
 ```sql
 CREATE OR REPLACE TABLE
     `kestra-sandbox-485503.homework3.yellow_tripdata_optimized`
@@ -129,5 +129,42 @@ SELECT *
 FROM
     `kestra-sandbox-485503.homework3.yellow_tripdata`;
 ```
-
 ### Answer: `Partition by tpep_dropoff_datetime and Cluster on VendorID`
+
+## Question 6. Partition benefits
+Write a query to retrieve the distinct VendorIDs between tpep_dropoff_datetime 2024-03-01 and 2024-03-15 (inclusive)
+
+Use the materialized table you created earlier in your from clause and note the estimated bytes. Now change the table in the from clause to the partitioned table you created for question 5 and note the estimated bytes processed. What are these values?
+
+Choose the answer which most closely matches.
+
+****Solution:****
+**Non-partitioned table**
+```sql
+SELECT
+  COUNT(DISTINCT VendorID)
+FROM
+    `kestra-sandbox-485503.homework3.yellow_tripdata`
+WHERE 
+  tpep_dropoff_datetime >= '2024-03-01' 
+  AND tpep_dropoff_datetime < '2024-03-16';
+```
+`310.24 MB`
+
+[Screenshot](./screenshots/no_6a.png)
+
+**Partitioned table**
+```sql
+SELECT
+  COUNT(DISTINCT VendorID)
+FROM
+    `kestra-sandbox-485503.homework3.yellow_tripdata_optimized`
+WHERE 
+  tpep_dropoff_datetime >= '2024-03-01' 
+  AND tpep_dropoff_datetime < '2024-03-16';
+```
+`26.84 MB`
+
+[Screenshot](./screenshots/no_6b.png)
+
+### Answer: `310.24 MB for non-partitioned table and 26.84 MB for the partitioned table`
