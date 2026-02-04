@@ -179,3 +179,18 @@ Where is the data stored in the External Table you created?
 It is best practice in Big Query to always cluster your data:
 
 ### Answer: `False`
+
+## Question 9. Understanding table scans
+No Points: Write a `SELECT count(*)` query FROM the materialized table you created. How many bytes does it estimate will be read? 
+
+Why?
+
+**Solution**
+```sql
+SELECT COUNT(*)
+FROM `kestra-sandbox-485503.homework3.yellow_tripdata`;
+```
+
+[Screenshot](./screenshots/no_9.png)
+
+### Answer: `The query process 0 bytes because BigQuery already knows number of rows from table metadata and can return the result without scanning the underlying data.`
