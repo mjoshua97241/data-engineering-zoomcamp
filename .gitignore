@@ -226,6 +226,7 @@ secrets/
 airflow/secrets/
 **/*gcp*.json
 **/*credentials*.json
+homework/03-data-warehouse/secrets
 
 # Python cache (extra safety)
 **/__pycache__/
