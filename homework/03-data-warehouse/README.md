@@ -173,3 +173,9 @@ WHERE
 Where is the data stored in the External Table you created?
 
 ### Answer: `GCP Bucket`
+
+## Question 8. Clustering best practices
+
+It is best practice in Big Query to always cluster your data:
+
+### Answer: `False`
