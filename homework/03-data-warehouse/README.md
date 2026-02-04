@@ -97,3 +97,20 @@ FROM
 [Screenshot](./screenshots/no_3b.png)
 
 ### Answer: `BigQuery is a columnar database, and it only scans the specific columns requested in the query. Querying two columns (PULocationID, DOLocationID) requires reading more data than querying one column (PULocationID), leading to a higher estimated number of bytes processed.`
+
+## Question 4. Counting zero fare trips
+How many records have a fare_amount of 0?
+
+Solution:
+```sql
+SELECT
+  COUNT(*)
+FROM
+  `kestra-sandbox-485503.homework3.yellow_tripdata_external`
+WHERE 
+    fare_amount = 0;
+```
+
+### Answer: `8,333`
+
+[Screenshot](./screenshots/no_4.png)
