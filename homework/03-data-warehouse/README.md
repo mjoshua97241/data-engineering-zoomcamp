@@ -114,3 +114,20 @@ WHERE
 ### Answer: `8,333`
 
 [Screenshot](./screenshots/no_4.png)
+
+## Question 5. Partitioning and clustering
+What is the best strategy to make an optimized table in Big Query if your query will always filter based on tpep_dropoff_datetime and order the results by VendorID (Create a new table with this strategy)
+
+Solution:
+```sql
+CREATE OR REPLACE TABLE
+    `kestra-sandbox-485503.homework3.yellow_tripdata_optimized`
+PARTITION BY DATE(tpep_dropoff_datetime)
+CLUSTER BY VendorID
+AS
+SELECT *
+FROM
+    `kestra-sandbox-485503.homework3.yellow_tripdata`;
+```
+
+### Answer: `Partition by tpep_dropoff_datetime and Cluster on VendorID`
