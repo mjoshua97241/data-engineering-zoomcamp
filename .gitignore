@@ -230,3 +230,6 @@ homework/03-data-warehouse/secrets
 
 # Python cache (extra safety)
 **/__pycache__/
+
+04-analytics-engineering/logs
+04-analytics-engineering/target
