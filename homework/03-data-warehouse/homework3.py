@@ -13,6 +13,13 @@ def _():
 @app.cell
 def _():
     import pandas as pd
+    return (pd,)
+
+
+@app.cell
+def _(pd):
+    df = pd.read_parquet("yellow_tripdata_2024-01.parquet")
+    df.head()
     return
 
 

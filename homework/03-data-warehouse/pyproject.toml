@@ -8,4 +8,5 @@ dependencies = [
     "google-cloud-storage>=3.9.0",
     "marimo>=0.19.7",
     "pandas>=3.0.0",
+    "pyarrow>=23.0.0",
 ]
