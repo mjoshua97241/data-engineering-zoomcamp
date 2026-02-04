@@ -24,6 +24,8 @@ What is count of records for the 2024 Yellow Taxi Data?
 
 Answer: `20,332,093`
 
+![Screenshot](./screenshots/no_1.png)
+
 ```sql
 SELECT 
   COUNT(*)
