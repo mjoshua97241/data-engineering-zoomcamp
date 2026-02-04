@@ -42,7 +42,7 @@ Write a query to count the distinct number of PULocationIDs for the entire datas
 What is the estimated amount of data that will be read when this query is executed on the External Table and the Table?
 
 **Solution:**
-Table Query
+**Table Query**
 ```sql
 SELECT
   COUNT(DISTINCT PULocationID)
@@ -53,7 +53,7 @@ FROM
 
 [Screenshot](./screenshots/no_2a.png)
 
-External Table Query
+**External Table Query**
 ```sql
 SELECT
   COUNT(DISTINCT PULocationID)
@@ -73,7 +73,7 @@ Why are the estimated number of Bytes different?
 
 **Solution:**
 
-PULocationID
+**PULocationID**
 ```sql
 SELECT
   PULocationID
@@ -84,7 +84,7 @@ FROM
 
 [Screenshot](./screenshots/no_3a.png)
 
-PULocationID and DOLocationID
+**PULocationID and DOLocationID**
 ```sql
 SELECT
   PULocationID,
@@ -138,7 +138,7 @@ Use the materialized table you created earlier in your from clause and note the 
 
 Choose the answer which most closely matches.
 
-****Solution:****
+**Solution:**
 **Non-partitioned table**
 ```sql
 SELECT
