@@ -1,1 +1,1 @@
-select l
+select 1
