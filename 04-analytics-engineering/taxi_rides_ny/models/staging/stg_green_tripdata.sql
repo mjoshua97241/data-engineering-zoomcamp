@@ -1,0 +1,2 @@
+SELECT *
+FROM {{ source('raw_data', 'green_tripdata') }}

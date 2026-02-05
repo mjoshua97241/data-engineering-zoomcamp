@@ -1,0 +1,11 @@
+version: 2
+
+# Try using these source definitions instead!
+sources:
+  - name: raw_data
+    database: kestra-sandbox-485503 # Project ID
+    schema: nytaxi # Dataset name
+    description: "Raw data sources for NYC taxi rides"
+    tables:
+      - name: yellow_tripdata
+      - name: green_tripdata
