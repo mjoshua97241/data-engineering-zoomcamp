@@ -5,11 +5,7 @@ with trips_unioned as (
 vendors as (
     select
         distinct vendor_id,
-        case
-            when vendor_id = 1 then 'Creative Mobile Technologies, LLC'
-            when vendor_id = 2 then 'VeriFone Inc'
-            when vendor_id = 4 then 'Unknown Vendor'
-        end as vendor_name
+        {{ get_vendor_names('vendor_id') }} as vendor_name
     from trips_unioned
 )
 
