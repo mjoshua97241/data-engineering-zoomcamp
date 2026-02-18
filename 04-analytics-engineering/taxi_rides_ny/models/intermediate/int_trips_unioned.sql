@@ -1,9 +1,15 @@
 with green_tripdata as (
-    select * from {{ ref('stg_green_tripdata') }}
+    select 
+        *,
+        'green' as taxi_type
+    from {{ ref('stg_green_tripdata') }}
 ),
 
 yellow_tripdata as (
-    select * from {{ ref('stg_yellow_tripdata') }}
+    select 
+        *,
+        'yellow' as taxi_type
+    from {{ ref('stg_yellow_tripdata') }}
 ),
 
 trips_unioned as (
@@ -12,4 +18,4 @@ trips_unioned as (
     select * from yellow_tripdata
 )
 
-select distinct pickup_location_id from trips_unioned
+select * from trips_unioned
