@@ -237,3 +237,4 @@ homework/03-data-warehouse/secrets
 logs/runs
 logs/*.log
 *.py[cod]
+duckdb.db
