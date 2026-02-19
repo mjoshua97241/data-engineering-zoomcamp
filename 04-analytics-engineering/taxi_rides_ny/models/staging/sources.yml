@@ -1,0 +1,23 @@
+version: 2
+
+# Try using these source definitions instead!
+sources:
+  - name: raw_data
+    database: kestra-sandbox-485503 # Project ID
+    schema: nytaxi # Dataset name
+    description: "Raw data sources for NYC taxi rides"
+    tables:
+      - name: yellow_tripdata
+        description: Raw data from Yellow Taxi trips in NYC
+        columns:
+          - name: vendor_id
+            description: |
+              A code indicating the provider associated with the trip record.
+              1: 'Creative Mobile Technologies'
+              2: 'VeriFone Inc.'
+              3: 'Unknown'
+            data_type: integer
+      - name: green_tripdata
+        description: Raw data from Green Taxi trips in NYC
+      - name: taxi_zone_lookup
+        description: NYC TLC taxi zone lookup (LocationID, Borough, Zone, service_zone)
