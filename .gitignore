@@ -233,3 +233,8 @@ homework/03-data-warehouse/secrets
 
 04-analytics-engineering/logs
 04-analytics-engineering/target
+.bruin.yml
+logs/runs
+logs/*.log
+*.py[cod]
+duckdb.db
