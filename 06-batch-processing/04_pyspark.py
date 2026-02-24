@@ -156,12 +156,29 @@ def _(df_2):
 @app.cell
 def _(df_2):
     df_partition = df_2.repartition(24)
+    return (df_partition,)
+
+
+@app.cell
+def _(df_partition):
+    df_partition.write.parquet('fhvhv/2021/01/')
     return
 
 
 @app.cell
-def _(df):
-    df.write.parquet('fhvhv/2021/01')
+def _(spark):
+    df_parquet = spark.read.parquet('fhvhv/2021/01/')
+    return (df_parquet,)
+
+
+@app.cell
+def _(df_parquet):
+    df_parquet.printSchema()
+    return
+
+
+@app.cell
+def _():
     return
 
 
